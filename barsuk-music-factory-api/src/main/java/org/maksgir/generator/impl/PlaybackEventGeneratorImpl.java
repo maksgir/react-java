@@ -44,7 +44,7 @@ public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
     
     // Треки сессии
     private static final int MIN_RELATED_TRACKS = 1;
-    private static final int MAX_RELATED_TRACKS = 10;
+    private static final int MAX_RELATED_TRACKS = 50;
     
     // Уровень громкости
     private static final double MIN_VOLUME_LEVEL = 0.1;

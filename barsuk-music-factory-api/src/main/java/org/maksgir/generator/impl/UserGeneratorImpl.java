@@ -13,8 +13,10 @@ import org.maksgir.generator.UserGenerator;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 
 public class UserGeneratorImpl implements UserGenerator {
@@ -109,30 +111,26 @@ public class UserGeneratorImpl implements UserGenerator {
         return themes[random.nextInt(themes.length)];
     }
     
-    private List<String> generateBlockedArtists() {
-        List<String> blocked = new ArrayList<>();
+    private Set<String> generateBlockedArtists() {
+        Set<String> blocked = new HashSet<>();
         if (random.nextBoolean()) {
             int count = random.nextInt(MAX_BLOCKED_ARTISTS);
             for (int i = 0; i < count; i++) {
                 String artist = UserCatalog.BLOCKED_ARTISTS[random.nextInt(UserCatalog.BLOCKED_ARTISTS.length)];
-                if (!blocked.contains(artist)) {
-                    blocked.add(artist);
-                }
+                blocked.add(artist);
             }
         }
         return blocked;
     }
     
-    private List<Genre> generateFavoriteGenres() {
-        List<Genre> favorites = new ArrayList<>();
+    private Set<Genre> generateFavoriteGenres() {
+        Set<Genre> favorites = new HashSet<>();
         int count = MIN_FAVORITE_GENRES + random.nextInt(MAX_FAVORITE_GENRES - MIN_FAVORITE_GENRES + 1);
         Genre[] allGenres = Genre.values();
         
         for (int i = 0; i < count; i++) {
             Genre genre = allGenres[random.nextInt(allGenres.length)];
-            if (!favorites.contains(genre)) {
-                favorites.add(genre);
-            }
+            favorites.add(genre);
         }
         return favorites;
     }
