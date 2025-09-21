@@ -11,6 +11,7 @@
     <modules>
         <module>barsuk-music-dao-api</module>
         <module>barsuk-music-factory-api</module>
+        <module>barsuk-music-analytics-service</module>
     </modules>
 
     <properties>
