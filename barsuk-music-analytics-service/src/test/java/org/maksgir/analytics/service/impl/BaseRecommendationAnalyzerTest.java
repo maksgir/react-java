@@ -1,4 +1,4 @@
-package org.maksgir.analytics;
+package org.maksgir.analytics.service.impl;
 
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.domain.Track;

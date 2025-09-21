@@ -1,9 +1,7 @@
 package org.maksgir.analytics.service.impl;
 
 import org.assertj.core.data.Offset;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.maksgir.analytics.BaseRecommendationAnalyzerTest;
 import org.maksgir.analytics.service.RecommendationEffectivenessAnalyzer;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.enums.SubscriptionType;

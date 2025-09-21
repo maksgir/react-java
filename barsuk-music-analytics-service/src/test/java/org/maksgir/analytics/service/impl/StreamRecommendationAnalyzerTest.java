@@ -1,9 +1,7 @@
 package org.maksgir.analytics.service.impl;
 
 import org.assertj.core.data.Offset;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.maksgir.analytics.BaseRecommendationAnalyzerTest;
 import org.maksgir.analytics.service.RecommendationEffectivenessAnalyzer;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.enums.SubscriptionType;
@@ -16,13 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StreamRecommendationAnalyzerTest extends BaseRecommendationAnalyzerTest {
     
-    private RecommendationEffectivenessAnalyzer analyzer;
+    private final RecommendationEffectivenessAnalyzer analyzer = new StreamRecommendationAnalyzer();
     
-    @BeforeEach
-    void setUp() {
-        analyzer = new StreamRecommendationAnalyzer();
-    }
-    
+
     @Test
     void shouldAnalyzeRecommendationEffectiveness() {
         List<PlaybackEvent> events = createTestData();
