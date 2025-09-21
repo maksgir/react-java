@@ -27,4 +27,9 @@ public class UserCatalog {
         "Artist21", "Artist22", "Artist23", "Artist24", "Artist25",
         "Artist26", "Artist27", "Artist28", "Artist29", "Artist30"
     };
+
+    public static final String[] LOCATIONS = {
+            "New York", "London", "Berlin", "Paris", "Tokyo", "Sydney", "Toronto", "Madrid",
+            "Rome", "Amsterdam", "Vienna", "Prague", "Barcelona", "Moscow", "Seoul"
+    };
 }

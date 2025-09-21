@@ -19,6 +19,25 @@ public class TrackGeneratorImpl implements TrackGenerator {
     private final TrackFactory trackFactory;
     private final Random random;
     
+    // Константы длительности в секундах
+    private static final int MIN_DURATION = 120;
+    private static final int MAX_DURATION = 420;
+    
+    // Константы даты выпуска трека
+    private static final int MIN_YEAR = 1970;
+    private static final int MAX_YEAR = 2024;
+    private static final int MIN_MONTH = 1;
+    private static final int MAX_MONTH = 12;
+    private static final int MIN_DAY = 1;
+    private static final int MAX_DAY = 28;
+    
+    // Константы для метаданных
+    private static final int MIN_TRACK_NUMBER = 1;
+    private static final int MAX_TRACK_NUMBER = 15;
+    
+    // Фиты на треке
+    private static final int MAX_FEATURED_ARTISTS = 3;
+    
     public TrackGeneratorImpl(TrackFactory trackFactory) {
         this.trackFactory = trackFactory;
         this.random = new Random();
@@ -58,7 +77,7 @@ public class TrackGeneratorImpl implements TrackGenerator {
     }
     
     private int generateDuration() {
-        return 120 + random.nextInt(300);
+        return MIN_DURATION + random.nextInt(MAX_DURATION - MIN_DURATION);
     }
     
     private Genre getRandomGenre() {
@@ -67,9 +86,9 @@ public class TrackGeneratorImpl implements TrackGenerator {
     }
     
     private LocalDate generateReleaseDate() {
-        int year = 1970 + random.nextInt(55);
-        int month = 1 + random.nextInt(12);
-        int day = 1 + random.nextInt(28);
+        int year = MIN_YEAR + random.nextInt(MAX_YEAR - MIN_YEAR);
+        int month = MIN_MONTH + random.nextInt(MAX_MONTH - MIN_MONTH + 1);
+        int day = MIN_DAY + random.nextInt(MAX_DAY - MIN_DAY + 1);
         return LocalDate.of(year, month, day);
     }
     
@@ -77,7 +96,7 @@ public class TrackGeneratorImpl implements TrackGenerator {
         return new TrackMetadata(
             MusicCatalog.ALBUM_NAMES[random.nextInt(MusicCatalog.ALBUM_NAMES.length)],
             MusicCatalog.LABELS[random.nextInt(MusicCatalog.LABELS.length)],
-            1 + random.nextInt(15),
+            MIN_TRACK_NUMBER + random.nextInt(MAX_TRACK_NUMBER - MIN_TRACK_NUMBER + 1),
             random.nextDouble(),
             MusicCatalog.LANGUAGES[random.nextInt(MusicCatalog.LANGUAGES.length)]
         );
@@ -85,7 +104,7 @@ public class TrackGeneratorImpl implements TrackGenerator {
     
     private List<String> generateFeaturedArtists() {
         List<String> featured = new ArrayList<>();
-        int count = random.nextInt(3);
+        int count = random.nextInt(MAX_FEATURED_ARTISTS);
         for (int i = 0; i < count; i++) {
             String artist = MusicCatalog.ARTIST_NAMES[random.nextInt(MusicCatalog.ARTIST_NAMES.length)];
             if (!featured.contains(artist)) {
