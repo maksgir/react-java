@@ -1,9 +1,7 @@
-package org.maksgir.analytics.impl;
+package org.maksgir.analytics.service.impl;
 
-import org.maksgir.analytics.RecommendationEffectivenessAnalyzer;
+import org.maksgir.analytics.service.RecommendationEffectivenessAnalyzer;
 import org.maksgir.dao.domain.PlaybackEvent;
-import org.maksgir.dao.domain.Track;
-import org.maksgir.dao.domain.User;
 import org.maksgir.dao.enums.Genre;
 import org.maksgir.dao.enums.SubscriptionType;
 

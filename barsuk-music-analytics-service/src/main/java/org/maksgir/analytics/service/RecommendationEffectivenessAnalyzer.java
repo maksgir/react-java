@@ -1,4 +1,4 @@
-package org.maksgir.analytics;
+package org.maksgir.analytics.service;
 
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.enums.SubscriptionType;
