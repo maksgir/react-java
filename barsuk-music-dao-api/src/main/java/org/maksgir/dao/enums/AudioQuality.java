@@ -1,4 +1,4 @@
-package org.maksgir.enums;
+package org.maksgir.dao.enums;
 
 public enum AudioQuality {
     LOW,

@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>barsuk-music-dao-api</module>
+        <module>barsuk-music-factory-api</module>
     </modules>
 
     <properties>

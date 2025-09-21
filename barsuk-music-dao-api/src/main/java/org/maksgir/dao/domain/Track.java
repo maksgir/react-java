@@ -1,7 +1,7 @@
-package org.maksgir.domain;
+package org.maksgir.dao.domain;
 
-import org.maksgir.enums.Genre;
-import org.maksgir.records.TrackMetadata;
+import org.maksgir.dao.records.TrackMetadata;
+import org.maksgir.dao.enums.Genre;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -11,7 +11,7 @@ public class Track {
     private String id;
     private String title;
     private String artistName;
-    private int duration; //ms
+    private int duration; //s
     private Genre genre;
     private LocalDate releaseDate;
     private TrackMetadata metadata;

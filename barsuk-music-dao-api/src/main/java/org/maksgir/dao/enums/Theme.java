@@ -1,4 +1,4 @@
-package org.maksgir.enums;
+package org.maksgir.dao.enums;
 
 /**
  * Темы интерфейса в стриминговой платформе

@@ -1,7 +1,7 @@
-package org.maksgir.domain;
+package org.maksgir.dao.domain;
 
-import org.maksgir.enums.SubscriptionType;
-import org.maksgir.records.UserPreferences;
+import org.maksgir.dao.records.UserPreferences;
+import org.maksgir.dao.enums.SubscriptionType;
 
 import java.time.LocalDate;
 import java.util.Objects;

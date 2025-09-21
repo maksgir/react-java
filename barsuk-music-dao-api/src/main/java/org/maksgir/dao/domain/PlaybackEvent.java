@@ -1,6 +1,6 @@
-package org.maksgir.domain;
+package org.maksgir.dao.domain;
 
-import org.maksgir.enums.DeviceType;
+import org.maksgir.dao.enums.DeviceType;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,7 +11,7 @@ import java.util.Objects;
  */
 public class PlaybackEvent {
     private String eventId;
-    private int playbackDuration; //ms
+    private int playbackDuration; // s
     private LocalDateTime sessionStart;
     private LocalDateTime sessionEnd;
     private List<Track> relatedTracks;

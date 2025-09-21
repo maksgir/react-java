@@ -1,8 +1,8 @@
-package org.maksgir.records;
+package org.maksgir.dao.records;
 
-import org.maksgir.enums.AudioQuality;
-import org.maksgir.enums.Genre;
-import org.maksgir.enums.Theme;
+import org.maksgir.dao.enums.AudioQuality;
+import org.maksgir.dao.enums.Genre;
+import org.maksgir.dao.enums.Theme;
 
 import java.util.List;
 

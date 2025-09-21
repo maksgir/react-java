@@ -1,4 +1,4 @@
-package org.maksgir.records;
+package org.maksgir.dao.records;
 
 public record TrackMetadata(
     String albumName,

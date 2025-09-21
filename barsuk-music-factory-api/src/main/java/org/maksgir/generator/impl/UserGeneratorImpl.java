@@ -1,0 +1,125 @@
+package org.maksgir.generator.impl;
+
+import org.maksgir.catalog.UserCatalog;
+import org.maksgir.dao.domain.User;
+import org.maksgir.dao.enums.AudioQuality;
+import org.maksgir.dao.enums.Genre;
+import org.maksgir.dao.enums.SubscriptionType;
+import org.maksgir.dao.enums.Theme;
+import org.maksgir.dao.records.UserPreferences;
+import org.maksgir.factory.UserFactory;
+import org.maksgir.factory.dto.UserRequest;
+import org.maksgir.generator.UserGenerator;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.UUID;
+
+public class UserGeneratorImpl implements UserGenerator {
+    
+    private final UserFactory userFactory;
+    private final Random random;
+    
+    public UserGeneratorImpl(UserFactory userFactory) {
+        this.userFactory = userFactory;
+        this.random = new Random();
+    }
+    
+    @Override
+    public User generate() {
+        UserRequest request = new UserRequest(
+            UUID.randomUUID().toString(),
+            getRandomUsername(),
+            generateRegistrationDate(),
+            getRandomSubscriptionType(),
+            generateUserPreferences(),
+            getRandomCountry(),
+            generateAge()
+        );
+        
+        return userFactory.create(request);
+    }
+    
+    @Override
+    public List<User> generate(int count) {
+        List<User> users = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            users.add(generate());
+        }
+        return users;
+    }
+    
+    private String getRandomUsername() {
+        return UserCatalog.USERNAMES[random.nextInt(UserCatalog.USERNAMES.length)] + random.nextInt(100);
+    }
+    
+    private LocalDate generateRegistrationDate() {
+        int year = 2020 + random.nextInt(5);
+        int month = 1 + random.nextInt(12);
+        int day = 1 + random.nextInt(28);
+        return LocalDate.of(year, month, day);
+    }
+    
+    private SubscriptionType getRandomSubscriptionType() {
+        SubscriptionType[] types = SubscriptionType.values();
+        return types[random.nextInt(types.length)];
+    }
+    
+    private UserPreferences generateUserPreferences() {
+        return new UserPreferences(
+            getRandomAudioQuality(),
+            random.nextBoolean(),
+            getRandomTheme(),
+            generateBlockedArtists(),
+            generateFavoriteGenres()
+        );
+    }
+    
+    private AudioQuality getRandomAudioQuality() {
+        AudioQuality[] qualities = AudioQuality.values();
+        return qualities[random.nextInt(qualities.length)];
+    }
+    
+    private Theme getRandomTheme() {
+        Theme[] themes = Theme.values();
+        return themes[random.nextInt(themes.length)];
+    }
+    
+    private List<String> generateBlockedArtists() {
+        List<String> blocked = new ArrayList<>();
+        if (random.nextBoolean()) {
+            int count = random.nextInt(3);
+            for (int i = 0; i < count; i++) {
+                String artist = UserCatalog.BLOCKED_ARTISTS[random.nextInt(UserCatalog.BLOCKED_ARTISTS.length)];
+                if (!blocked.contains(artist)) {
+                    blocked.add(artist);
+                }
+            }
+        }
+        return blocked;
+    }
+    
+    private List<Genre> generateFavoriteGenres() {
+        List<Genre> favorites = new ArrayList<>();
+        int count = 1 + random.nextInt(5);
+        Genre[] allGenres = Genre.values();
+        
+        for (int i = 0; i < count; i++) {
+            Genre genre = allGenres[random.nextInt(allGenres.length)];
+            if (!favorites.contains(genre)) {
+                favorites.add(genre);
+            }
+        }
+        return favorites;
+    }
+    
+    private String getRandomCountry() {
+        return UserCatalog.COUNTRIES[random.nextInt(UserCatalog.COUNTRIES.length)];
+    }
+    
+    private int generateAge() {
+        return 12 + random.nextInt(65);
+    }
+}
