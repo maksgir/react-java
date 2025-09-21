@@ -24,7 +24,14 @@ public class RecommendationEffectivenessCollector
     public BiConsumer<EffectivenessAccumulator, PlaybackEvent> accumulator() {
         return (acc, event) -> {
             User user = event.getUser();
-            Set<Genre> favoriteGenres = user.getPreferences().favoriteGenres();
+            var preferences = user.getPreferences();
+            if (preferences == null) {
+                // Если preferences null, считаем все треки как несовпадения
+                acc.totalTracks += event.getRelatedTracks().size();
+                return;
+            }
+            
+            Set<Genre> favoriteGenres = preferences.favoriteGenres();
             
             for (Track track : event.getRelatedTracks()) {
                 acc.totalTracks++;

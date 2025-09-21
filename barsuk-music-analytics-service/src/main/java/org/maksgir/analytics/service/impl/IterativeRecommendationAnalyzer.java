@@ -60,8 +60,14 @@ public class IterativeRecommendationAnalyzer implements RecommendationEffectiven
      * @return количество совпадений
      */
     private int countGenreMatches(User user, List<Track> tracks) {
+        if (user.getPreferences() == null ||
+                user.getPreferences().favoriteGenres() == null ||
+                user.getPreferences().favoriteGenres().isEmpty()
+        ) {
+            return 0;
+        }
+
         Set<Genre> favouriteUserGenres = user.getPreferences().favoriteGenres();
-        if (favouriteUserGenres == null || favouriteUserGenres.isEmpty()) return 0;
 
         int matchCount = 0;
 

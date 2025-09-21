@@ -33,7 +33,10 @@ public class StreamRecommendationAnalyzer implements RecommendationEffectiveness
                                                 entries -> entries.isEmpty() ? 0.0 :
                                                         entries.stream()
                                                                 .mapToInt(entry -> {
-                                                                    Set<Genre> favoriteGenres = entry.getKey().getPreferences().favoriteGenres();
+                                                                    var preferences = entry.getKey().getPreferences();
+                                                                    if (preferences == null) return 0;
+                                                                    
+                                                                    Set<Genre> favoriteGenres = preferences.favoriteGenres();
                                                                     return (favoriteGenres != null &&
                                                                             !favoriteGenres.isEmpty() &&
                                                                             favoriteGenres.contains(entry.getValue().getGenre())) ? 1 : 0;
