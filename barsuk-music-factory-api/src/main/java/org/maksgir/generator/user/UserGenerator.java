@@ -1,4 +1,4 @@
-package org.maksgir.generator;
+package org.maksgir.generator.user;
 
 import org.maksgir.dao.domain.User;
 
