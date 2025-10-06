@@ -1,4 +1,4 @@
-package org.maksgir.generator;
+package org.maksgir.generator.playback;
 
 import org.maksgir.dao.domain.PlaybackEvent;
 

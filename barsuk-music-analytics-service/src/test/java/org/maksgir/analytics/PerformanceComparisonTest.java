@@ -5,6 +5,8 @@ import org.maksgir.analytics.service.RecommendationEffectivenessAnalyzer;
 import org.maksgir.analytics.service.impl.CustomCollectorRecommendationAnalyzer;
 import org.maksgir.analytics.service.impl.IterativeRecommendationAnalyzer;
 import org.maksgir.analytics.service.impl.StreamRecommendationAnalyzer;
+import org.maksgir.catalog.TrackCatalogStore;
+import org.maksgir.catalog.UserCatalogStore;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.enums.SubscriptionType;
 import org.maksgir.factory.PlaybackEventFactory;
@@ -13,10 +15,12 @@ import org.maksgir.factory.TrackFactory;
 import org.maksgir.factory.impl.PlaybackEventFactoryImpl;
 import org.maksgir.factory.impl.UserFactoryImpl;
 import org.maksgir.factory.impl.TrackFactoryImpl;
-import org.maksgir.generator.PlaybackEventGenerator;
+import org.maksgir.generator.playback.PlaybackEventGenerator;
+import org.maksgir.generator.track.impl.TrackFakerGenerator;
 import org.maksgir.generator.user.UserGenerator;
 import org.maksgir.generator.track.TrackGenerator;
-import org.maksgir.generator.impl.PlaybackEventGeneratorImpl;
+import org.maksgir.generator.playback.impl.PlaybackEventGeneratorImpl;
+import org.maksgir.generator.user.impl.UserFakerGenerator;
 import org.maksgir.generator.user.impl.UserStaticGenerator;
 import org.maksgir.generator.track.impl.TrackStaticGenerator;
 
@@ -40,9 +44,10 @@ public class PerformanceComparisonTest {
         UserFactory userFactory = new UserFactoryImpl();
         PlaybackEventFactory eventFactory = new PlaybackEventFactoryImpl();
         
-        TrackGenerator trackGenerator = new TrackStaticGenerator(trackFactory);
-        UserGenerator userGenerator = new UserStaticGenerator(userFactory);
-        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackGenerator, userGenerator);
+        TrackCatalogStore trackCatalogStore = new TrackCatalogStore(new TrackFakerGenerator(trackFactory));
+        UserCatalogStore userCatalogStore = new UserCatalogStore(new UserFakerGenerator(userFactory));
+
+        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackCatalogStore, userCatalogStore);
     }
     
     @Test

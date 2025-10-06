@@ -1,4 +1,4 @@
-package org.maksgir.generator.impl;
+package org.maksgir.generator.playback.impl;
 
 import org.maksgir.catalog.TrackCatalogStore;
 import org.maksgir.catalog.UserCatalog;
@@ -8,7 +8,7 @@ import org.maksgir.dao.domain.Track;
 import org.maksgir.dao.enums.DeviceType;
 import org.maksgir.factory.PlaybackEventFactory;
 import org.maksgir.factory.dto.PlaybackEventRequest;
-import org.maksgir.generator.PlaybackEventGenerator;
+import org.maksgir.generator.playback.PlaybackEventGenerator;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
