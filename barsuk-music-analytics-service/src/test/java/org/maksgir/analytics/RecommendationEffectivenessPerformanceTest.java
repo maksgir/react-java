@@ -17,12 +17,8 @@ import org.maksgir.factory.impl.UserFactoryImpl;
 import org.maksgir.factory.impl.TrackFactoryImpl;
 import org.maksgir.generator.playback.PlaybackEventGenerator;
 import org.maksgir.generator.track.impl.TrackFakerGenerator;
-import org.maksgir.generator.user.UserGenerator;
-import org.maksgir.generator.track.TrackGenerator;
 import org.maksgir.generator.playback.impl.PlaybackEventGeneratorImpl;
 import org.maksgir.generator.user.impl.UserFakerGenerator;
-import org.maksgir.generator.user.impl.UserStaticGenerator;
-import org.maksgir.generator.track.impl.TrackStaticGenerator;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -31,7 +27,7 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class PerformanceComparisonTest {
+public class RecommendationEffectivenessPerformanceTest {
     
     private final RecommendationEffectivenessAnalyzer iterativeAnalyzer = new IterativeRecommendationAnalyzer();
     private final RecommendationEffectivenessAnalyzer streamAnalyzer = new StreamRecommendationAnalyzer();
@@ -39,7 +35,7 @@ public class PerformanceComparisonTest {
     
     private final PlaybackEventGenerator eventGenerator;
     
-    public PerformanceComparisonTest() {
+    public RecommendationEffectivenessPerformanceTest() {
         TrackFactory trackFactory = new TrackFactoryImpl();
         UserFactory userFactory = new UserFactoryImpl();
         PlaybackEventFactory eventFactory = new PlaybackEventFactoryImpl();
