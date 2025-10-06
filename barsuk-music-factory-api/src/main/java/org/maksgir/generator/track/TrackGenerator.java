@@ -1,4 +1,4 @@
-package org.maksgir.generator;
+package org.maksgir.generator.track;
 
 import org.maksgir.dao.domain.Track;
 

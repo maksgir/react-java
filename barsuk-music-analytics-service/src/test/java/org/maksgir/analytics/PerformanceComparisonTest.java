@@ -14,11 +14,11 @@ import org.maksgir.factory.impl.PlaybackEventFactoryImpl;
 import org.maksgir.factory.impl.UserFactoryImpl;
 import org.maksgir.factory.impl.TrackFactoryImpl;
 import org.maksgir.generator.PlaybackEventGenerator;
-import org.maksgir.generator.UserGenerator;
-import org.maksgir.generator.TrackGenerator;
+import org.maksgir.generator.user.UserGenerator;
+import org.maksgir.generator.track.TrackGenerator;
 import org.maksgir.generator.impl.PlaybackEventGeneratorImpl;
-import org.maksgir.generator.impl.UserGeneratorImpl;
-import org.maksgir.generator.impl.TrackGeneratorImpl;
+import org.maksgir.generator.user.impl.UserStaticGenerator;
+import org.maksgir.generator.track.impl.TrackStaticGenerator;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -40,8 +40,8 @@ public class PerformanceComparisonTest {
         UserFactory userFactory = new UserFactoryImpl();
         PlaybackEventFactory eventFactory = new PlaybackEventFactoryImpl();
         
-        TrackGenerator trackGenerator = new TrackGeneratorImpl(trackFactory);
-        UserGenerator userGenerator = new UserGeneratorImpl(userFactory);
+        TrackGenerator trackGenerator = new TrackStaticGenerator(trackFactory);
+        UserGenerator userGenerator = new UserStaticGenerator(userFactory);
         this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackGenerator, userGenerator);
     }
     

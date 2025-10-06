@@ -1,15 +1,14 @@
 package org.maksgir.generator.impl;
 
+import org.maksgir.catalog.TrackCatalogStore;
 import org.maksgir.catalog.UserCatalog;
+import org.maksgir.catalog.UserCatalogStore;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.domain.Track;
-import org.maksgir.dao.domain.User;
 import org.maksgir.dao.enums.DeviceType;
 import org.maksgir.factory.PlaybackEventFactory;
 import org.maksgir.factory.dto.PlaybackEventRequest;
 import org.maksgir.generator.PlaybackEventGenerator;
-import org.maksgir.generator.TrackGenerator;
-import org.maksgir.generator.UserGenerator;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -21,8 +20,8 @@ import java.util.UUID;
 public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
     
     private final PlaybackEventFactory playbackEventFactory;
-    private final TrackGenerator trackGenerator;
-    private final UserGenerator userGenerator;
+    private final TrackCatalogStore trackCatalog;
+    private final UserCatalogStore userCatalog;
     private final Random random;
     
     // Даты сессии
@@ -51,11 +50,11 @@ public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
     private static final double MAX_VOLUME_LEVEL = 1.0;
     
     public PlaybackEventGeneratorImpl(PlaybackEventFactory playbackEventFactory,
-                                    TrackGenerator trackGenerator,
-                                    UserGenerator userGenerator) {
+                                     TrackCatalogStore trackCatalog,
+                                     UserCatalogStore userCatalog) {
         this.playbackEventFactory = playbackEventFactory;
-        this.trackGenerator = trackGenerator;
-        this.userGenerator = userGenerator;
+        this.trackCatalog = trackCatalog;
+        this.userCatalog = userCatalog;
         this.random = new Random();
     }
     
@@ -70,7 +69,7 @@ public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
             sessionStart,
             sessionEnd,
             generateRelatedTracks(),
-            userGenerator.generate(),
+            userCatalog.getRandomUser(),
             getRandomDeviceType(),
             getRandomLocation(),
             generateVolumeLevel(),
@@ -112,7 +111,7 @@ public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
         List<Track> tracks = new ArrayList<>();
         int count = MIN_RELATED_TRACKS + random.nextInt(MAX_RELATED_TRACKS - MIN_RELATED_TRACKS + 1);
         for (int i = 0; i < count; i++) {
-            tracks.add(trackGenerator.generate());
+            tracks.add(trackCatalog.getRandomTrack());
         }
         return tracks;
     }
