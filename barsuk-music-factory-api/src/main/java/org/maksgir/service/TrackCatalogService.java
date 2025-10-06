@@ -1,4 +1,4 @@
-package org.maksgir.catalog;
+package org.maksgir.service;
 
 import org.maksgir.dao.domain.Track;
 import org.maksgir.generator.track.TrackGenerator;
@@ -11,7 +11,7 @@ import java.util.Random;
 /**
  * Lazily initialized in-memory catalog of tracks to avoid repeated generation and ensure reuse.
  */
-public class TrackCatalogStore {
+public class TrackCatalogService {
 
     private static final int DEFAULT_CAPACITY = 100;
 
@@ -21,11 +21,11 @@ public class TrackCatalogStore {
 
     private List<Track> cache;
 
-    public TrackCatalogStore(TrackGenerator trackGenerator) {
+    public TrackCatalogService(TrackGenerator trackGenerator) {
         this(trackGenerator, DEFAULT_CAPACITY);
     }
 
-    public TrackCatalogStore(TrackGenerator trackGenerator, int capacity) {
+    public TrackCatalogService(TrackGenerator trackGenerator, int capacity) {
         this.trackGenerator = trackGenerator;
         this.capacity = capacity;
         this.random = new Random();

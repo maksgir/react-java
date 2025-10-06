@@ -5,8 +5,8 @@ import org.maksgir.analytics.service.RecommendationEffectivenessAnalyzer;
 import org.maksgir.analytics.service.impl.CustomCollectorRecommendationAnalyzer;
 import org.maksgir.analytics.service.impl.IterativeRecommendationAnalyzer;
 import org.maksgir.analytics.service.impl.StreamRecommendationAnalyzer;
-import org.maksgir.catalog.TrackCatalogStore;
-import org.maksgir.catalog.UserCatalogStore;
+import org.maksgir.service.TrackCatalogService;
+import org.maksgir.service.UserCatalogService;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.enums.SubscriptionType;
 import org.maksgir.factory.PlaybackEventFactory;
@@ -40,10 +40,10 @@ public class RecommendationEffectivenessPerformanceTest {
         UserFactory userFactory = new UserFactoryImpl();
         PlaybackEventFactory eventFactory = new PlaybackEventFactoryImpl();
         
-        TrackCatalogStore trackCatalogStore = new TrackCatalogStore(new TrackFakerGenerator(trackFactory));
-        UserCatalogStore userCatalogStore = new UserCatalogStore(new UserFakerGenerator(userFactory));
+        TrackCatalogService trackCatalogService = new TrackCatalogService(new TrackFakerGenerator(trackFactory));
+        UserCatalogService userCatalogService = new UserCatalogService(new UserFakerGenerator(userFactory));
 
-        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackCatalogStore, userCatalogStore);
+        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackCatalogService, userCatalogService);
     }
     
     @Test

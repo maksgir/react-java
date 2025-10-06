@@ -5,8 +5,8 @@ import org.maksgir.analytics.service.CountryListeningIntensityAnalyzer;
 import org.maksgir.analytics.service.impl.CustomCollectorCountryListeningIntensityAnalyzer;
 import org.maksgir.analytics.service.impl.IterativeCountryListeningIntensityAnalyzer;
 import org.maksgir.analytics.service.impl.StreamCountryListeningIntensityAnalyzer;
-import org.maksgir.catalog.TrackCatalogStore;
-import org.maksgir.catalog.UserCatalogStore;
+import org.maksgir.service.TrackCatalogService;
+import org.maksgir.service.UserCatalogService;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.factory.PlaybackEventFactory;
 import org.maksgir.factory.TrackFactory;
@@ -39,10 +39,10 @@ public class CountryIntensityPerformanceTest {
         UserFactory userFactory = new UserFactoryImpl();
         PlaybackEventFactory eventFactory = new PlaybackEventFactoryImpl();
 
-        TrackCatalogStore trackCatalogStore = new TrackCatalogStore(new TrackFakerGenerator(trackFactory));
-        UserCatalogStore userCatalogStore = new UserCatalogStore(new UserFakerGenerator(userFactory));
+        TrackCatalogService trackCatalogService = new TrackCatalogService(new TrackFakerGenerator(trackFactory));
+        UserCatalogService userCatalogService = new UserCatalogService(new UserFakerGenerator(userFactory));
 
-        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackCatalogStore, userCatalogStore);
+        this.eventGenerator = new PlaybackEventGeneratorImpl(eventFactory, trackCatalogService, userCatalogService);
     }
 
     @Test

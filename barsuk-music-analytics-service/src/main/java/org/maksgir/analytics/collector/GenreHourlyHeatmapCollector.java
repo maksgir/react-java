@@ -39,12 +39,12 @@ public class GenreHourlyHeatmapCollector implements Collector<PlaybackEvent, Gen
 
     @Override
     public Function<GenreHourlyHeatmapAccumulator, Map<Integer, Map<Genre, Long>>> finisher() {
-        return GenreHourlyHeatmapAccumulator::snapshot;
+        return acc -> acc.snapshot();
     }
 
     @Override
     public Set<Characteristics> characteristics() {
-        return Set.of(Characteristics.UNORDERED, Characteristics.IDENTITY_FINISH);
+        return Set.of(Characteristics.UNORDERED);
     }
 }
 

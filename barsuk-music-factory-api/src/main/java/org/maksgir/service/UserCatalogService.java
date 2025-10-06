@@ -1,14 +1,13 @@
-package org.maksgir.catalog;
+package org.maksgir.service;
 
 import org.maksgir.dao.domain.User;
 import org.maksgir.generator.user.UserGenerator;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class UserCatalogStore {
+public class UserCatalogService {
 
     private static final int DEFAULT_CAPACITY = 100;
 
@@ -16,11 +15,11 @@ public class UserCatalogStore {
     private final int capacity;
     private List<User> cache;
 
-    public UserCatalogStore(UserGenerator userGenerator) {
+    public UserCatalogService(UserGenerator userGenerator) {
         this(userGenerator, DEFAULT_CAPACITY);
     }
 
-    public UserCatalogStore(UserGenerator userGenerator, int capacity) {
+    public UserCatalogService(UserGenerator userGenerator, int capacity) {
         this.userGenerator = userGenerator;
         this.capacity = capacity;
     }

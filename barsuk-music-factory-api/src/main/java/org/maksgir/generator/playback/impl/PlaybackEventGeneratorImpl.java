@@ -1,8 +1,8 @@
 package org.maksgir.generator.playback.impl;
 
-import org.maksgir.catalog.TrackCatalogStore;
+import org.maksgir.service.TrackCatalogService;
 import org.maksgir.catalog.UserCatalog;
-import org.maksgir.catalog.UserCatalogStore;
+import org.maksgir.service.UserCatalogService;
 import org.maksgir.dao.domain.PlaybackEvent;
 import org.maksgir.dao.domain.Track;
 import org.maksgir.dao.enums.DeviceType;
@@ -20,8 +20,8 @@ import java.util.UUID;
 public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
     
     private final PlaybackEventFactory playbackEventFactory;
-    private final TrackCatalogStore trackCatalog;
-    private final UserCatalogStore userCatalog;
+    private final TrackCatalogService trackCatalog;
+    private final UserCatalogService userCatalog;
     private final Random random;
     
     // Даты сессии
@@ -50,8 +50,8 @@ public class PlaybackEventGeneratorImpl implements PlaybackEventGenerator {
     private static final double MAX_VOLUME_LEVEL = 1.0;
     
     public PlaybackEventGeneratorImpl(PlaybackEventFactory playbackEventFactory,
-                                     TrackCatalogStore trackCatalog,
-                                     UserCatalogStore userCatalog) {
+                                     TrackCatalogService trackCatalog,
+                                     UserCatalogService userCatalog) {
         this.playbackEventFactory = playbackEventFactory;
         this.trackCatalog = trackCatalog;
         this.userCatalog = userCatalog;
