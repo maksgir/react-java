@@ -50,8 +50,8 @@ public class RecommendationEffectivenessCollector
     @Override
     public BinaryOperator<EffectivenessAccumulator> combiner() {
         return (acc1, acc2) -> {
-            acc1.resultMap.merge(MATCHES, acc2.resultMap.get(MATCHES), Integer::sum);
-            acc1.resultMap.merge(TOTAL_TRACKS, acc2.resultMap.get(TOTAL_TRACKS), Integer::sum);
+            acc1.resultMap.merge(MATCHES, acc2.resultMap.getOrDefault(MATCHES, 0), Integer::sum);
+            acc1.resultMap.merge(TOTAL_TRACKS, acc2.resultMap.getOrDefault(TOTAL_TRACKS, 0), Integer::sum);
             return acc1;
         };
     }
@@ -63,6 +63,6 @@ public class RecommendationEffectivenessCollector
 
     @Override
     public Set<Characteristics> characteristics() {
-        return Set.of(Characteristics.UNORDERED);
+        return Set.of(Characteristics.UNORDERED, Characteristics.CONCURRENT);
     }
 }
