@@ -12,6 +12,9 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 
+import static org.maksgir.analytics.collector.EffectivenessAccumulator.MATCHES;
+import static org.maksgir.analytics.collector.EffectivenessAccumulator.TOTAL_TRACKS;
+
 public class RecommendationEffectivenessCollector
     implements Collector<PlaybackEvent, EffectivenessAccumulator, Double> {
     
@@ -27,18 +30,18 @@ public class RecommendationEffectivenessCollector
             var preferences = user.getPreferences();
             if (preferences == null) {
                 // Если preferences null, считаем все треки как несовпадения
-                acc.totalTracks += event.getRelatedTracks().size();
+                acc.resultMap.merge(TOTAL_TRACKS, event.getRelatedTracks().size(), Integer::sum);
                 return;
             }
             
             Set<Genre> favoriteGenres = preferences.favoriteGenres();
             
             for (Track track : event.getRelatedTracks()) {
-                acc.totalTracks++;
+                acc.resultMap.merge(TOTAL_TRACKS, 1, Integer::sum);
                 if (favoriteGenres != null && 
                     !favoriteGenres.isEmpty() && 
                     favoriteGenres.contains(track.getGenre())) {
-                    acc.matches++;
+                    acc.resultMap.merge(MATCHES, 1, Integer::sum);
                 }
             }
         };
@@ -47,16 +50,15 @@ public class RecommendationEffectivenessCollector
     @Override
     public BinaryOperator<EffectivenessAccumulator> combiner() {
         return (acc1, acc2) -> {
-            acc1.matches += acc2.matches;
-            acc1.totalTracks += acc2.totalTracks;
+            acc1.resultMap.merge(MATCHES, acc2.resultMap.get(MATCHES), Integer::sum);
+            acc1.resultMap.merge(TOTAL_TRACKS, acc2.resultMap.get(TOTAL_TRACKS), Integer::sum);
             return acc1;
         };
     }
     
     @Override
     public Function<EffectivenessAccumulator, Double> finisher() {
-        return acc -> acc.totalTracks > 0 ? 
-            (double) acc.matches / acc.totalTracks : 0.0;
+        return EffectivenessAccumulator::finish;
     }
 
     @Override
