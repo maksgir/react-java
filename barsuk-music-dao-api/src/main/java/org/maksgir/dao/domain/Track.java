@@ -68,6 +68,15 @@ public class Track {
         return genre;
     }
 
+    public Genre getGenre(long delay) {
+        try {
+            Thread.sleep(delay);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return genre;
+    }
+
     public void setGenre(Genre genre) {
         this.genre = genre;
     }
