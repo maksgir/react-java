@@ -16,7 +16,9 @@ public class CustomCollectorRecommendationAnalyzer implements RecommendationEffe
     
     @Override
     public Map<SubscriptionType, Double> analyzeRecommendationEffectiveness(List<PlaybackEvent> playbackEvents) {
-        return playbackEvents.parallelStream()
+        if (playbackEvents == null || playbackEvents.isEmpty()) return Map.of();
+
+        return playbackEvents.stream()
                 .collect(Collectors.groupingBy(
                         event -> event.getUser().getSubscriptionType(),
                         new RecommendationEffectivenessCollector()
